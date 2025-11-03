@@ -1,7 +1,6 @@
-# Kernel Exploitation Boilerplate
+# HEVD Arbitrary Write - PoC
 
-Lightweight boilerplate for kernel-exploitation research and PoC development.
-Contains helper code to query system handle information, walk kernel structures, and other small utilities useful when analysing Windows kernel objects in a lab environment.
+This repository contains a compact, lab-focused proof‑of‑concept demonstrating an arbitrary write primitive against the HackSys Extreme Vulnerable Driver (HEVD). It provides small, well-documented C examples and helper utilities commonly useful when exploring kernel objects, handles and tokens in a controlled research environment.
 
 > [!NOTE]  
 > This repository is intended only for defensive security research, education, and authorized testing in isolated lab environments. Do not use it to attack systems you do not own or have explicit permission to test. The authors are not responsible for any misuse.
@@ -26,14 +25,12 @@ msbuild exploit.vcxproj /p:Configuration=Release
 ```
 Or open the exploit.vcxproj in Visual Studio and build the Release configuration.
 
-# Project layout
-```console
-.
-├─ exploit.c             # main PoC / examples
-├─ exploit.vcxproj       # MSBuild project file
-├─ README.md
-└─ LICENSE (optional)
-```
+# Recommended workflow
+1. Create a VM snapshot.
+2. Confirm the target Windows build (`winver`) and gather kernel symbol information if needed.
+3. Update offsets/constants in exploit.c to match the target build.
+4. Build with MSBuild or Visual Studio.
+5. Run the PoC inside the VM and observe behavior. If the kernel crashes, revert to the snapshot and iterate.
 
 # Usage
 - This code is sample/research code. Read the source and comments before running anything.
